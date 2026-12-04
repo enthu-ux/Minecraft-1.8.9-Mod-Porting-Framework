@@ -1,0 +1,20 @@
+# DECISIONS — Extra Utilities
+
+> Each: decision | reason | alternatives considered | evidence. Format per `mods/_TEMPLATE.md` and `docs/core/DOCUMENTATION_STANDARDS.md` §7. Evidence: `staging/_audit/extrautilities.md` §I/§N/§P; records `MODEL-*`, `RENDER-014/015`, `TE-004/011/015`.
+
+- **Baked block/item JSON models, no TESR, for static axis-aligned geometry** | 1.8.9 removed `ISimpleBlockRenderingHandler`/`IItemRenderer`/per-feature `renderId*`; baked is the correct static path | TESR-for-everything (rejected); "never convert a TESR to baked rendering for performance alone" | `RENDERING.md` line 3 and per-module; `RENDER-001`.
+- **Retain TESR only for animation/overlays** | enchanted-spike glint and angel-ring wings need per-frame drawing | NOT STATED as a considered alternative | `RENDERING.md` §Spikes (M3), §Angel Ring wings (M14).
+- **Isolated scope; no integration shims except a user-ordered embedded RF API** | keep the port self-contained; integrations out of scope | full integration port not documented as considered | `ARCHITECTURE.md` lines 53–57; `DEPENDENCIES.md` lines 8–12.
+- **Preserve source behaviour/quirks verbatim, including bugs** | user decision ("Source quirks stay unfixed per user decision") | "fixing" source bugs (explicitly not done) | `PORTING_STATUS.md` line 4; `PORTING_LOG.md` M2 §Preserved quirks.
+- **User-ordered deviations override defaults** | the user redirected the spike rendering to the XU2 implementation | continuing the in-house baked/TESR path | `PORTING_LOG.md` M3g (supersedes M3b/M3d).
+- **Re-host removed 1.7.10 systems rather than drop behaviour** | XU packet/chat → local chat; ISBRH/IItemRenderer → baked geometry; runtime-stitched textures → pre-baked offline | dropping the behaviour | `PORTING_LOG.md` M9a item 5, M15 item 7; M4/M15; M9b item 4.
+- **Incremental holder growth** | `ExtraUtils` grows each milestone toward the 2034-line source layout | a one-shot rewrite | `ARCHITECTURE.md` lines 10–15.
+- **One feature (or user-ordered bundle) per milestone; assistant suggests, user picks** | controlled, reviewable progress | batching silently (allowed only if recorded) | `PORTING_STATUS.md` lines 10–12; `PORTING_LOG.md` handover lines 1507–1510; `docs/core/PORTING_WORKFLOW.md` §3.
+- **Register event handlers by instance on the Forge bus** | class registration silently registers nothing on 1.8.9 | class-based `register(Class)` | `PORTING_LOG.md` M1 item 14; `REG-007`.
+- **Register item models at end of preInit via `ModelLoader`** | no `ModelRegistryEvent` on 1.8.9 | binding in `init()` | `PORTING_LOG.md` M1 item 15; `API-003`/`MODEL-020`.
+- **Mirror TE rotation into a block-state key via `getActualState`** | 1.8.9 baked variants need a state key | reading the TE from a static model (impossible) | `PORTING_LOG.md` M11 item 4; `RENDERING.md` §Survivalist Generator (M11).
+- **Embed the RF/Capability API when a mod-independent behaviour needs energy** | needed for the Survivalist Generator / energy trash can; user-authorized exception | relying on an external RF mod | `DEPENDENCIES.md` lines 13–16; `PORTING_LOG.md` M11 item 2; `ENERGY-008`.
+- **Preserve `getPickBlock` canonical damage 0 / keep full-meta drops** | `ForgeHooks.onPickBlock` matches by strict `isItemEqual` (item+damage)+tags; facing is orientation, not a subtype | returning `getDrops` (full meta) from `getPickBlock` | `PORTING_LOG.md` M3k; record `API-008`.
+- **Drop `sendUsePacket` for the Ender Lily** | "the server runs the same path" | keeping the source packet path | `PORTING_LOG.md` M10b; record `NET-006` (an **unverified assumption**, not a proven fact).
+- **M12+M13 committed unverified per user order** | user explicitly ordered the bundle committed before verification | blocking the commit on verification | `PORTING_STATUS.md` lines 26–27; git `e7bba42`; `docs/core/PORTING_WORKFLOW.md` §3.
+- **No dedicated-server test** | not documented as a decision; all checks are client/in-game | a server smoke was not run | `staging/_audit/extrautilities.md` §H (open gap).

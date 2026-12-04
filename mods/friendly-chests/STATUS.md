@@ -1,0 +1,16 @@
+# STATUS — Friendly Chests
+- Original Minecraft version: 1.12.2 (`Friendly-Chests-1.8.9/docs/ARCHITECTURE.md` title; `PORTING_LOG.md` §Session 1).
+- Target Minecraft version: 1.8.9 / Forge `1.8.9-11.15.1.2318-1.8.9` / mappings `stable_22` (`docs/PORT_STATUS.md` §Build status).
+- Upstream source version: `NOT STATED` — no version number for the 1.12.2 original appears in any doc; author is "jbRedwards" (`docs/KNOWN_ISSUES.md` §Blockers; `staging/_audit/baubles-friendlychests.md` §B).
+- Source location (path/jar/commit): port tree `Friendly-Chests-1.8.9/`; docs under `Friendly-Chests-1.8.9/docs/`. Git repo not verifiable from the docs (`PORT_STATUS.md` §Git checkpoint); framework root marked "Is directory a git repo: no".
+- Target baseline: MC 1.8.9 / Forge 11.15.1.2318 / stable_22 / JDK 8 / FG 2.1 / Gradle 2.7 (`docs/core/TARGET_ENVIRONMENT.md` §2; `BUILD-001`).
+- Current port status (as documented): **contested** — `docs/PORT_STATUS.md` §Current feature says "**implemented, built, deployed — awaiting user runtime test**", while the same file's §Latest test result says "User-verified 2026-09-13… **ALL CHECKS PASSED**" (`staging/07_DOCUMENTATION_CONFLICTS.md` CONFLICT-016). Not treated as complete.
+- Documented milestone/phase: twelve logged sessions (Session 1 … Session 12) (`docs/PORTING_LOG.md`).
+- Completed milestones (as claimed): all 12 sessions completed; implementation, build, deployment done ("Feature JAR `build/libs/Friendly-Chests-1.8.9-0.1.0.jar` (37233 bytes) + sources JAR"); test matrix green per Session 12.
+- Current milestone: feature sign-off — "Awaiting user's explicit feature sign-off" (`docs/PORT_STATUS.md`; `docs/PORTING_LOG.md` §Session 12).
+- Remaining work: explicit feature sign-off; distribution-permission blocker; uncertain behaviors (`correctFacing` TYPE-aware variant, `shouldRefresh` for modded subclasses, client state-mapper ignore); migration residual risks (a)(b)(c).
+- Known blockers: distribution permission — "A public repo or public JAR of this backport is NOT permitted without jbRedwards' explicit permission. Project remains strictly private" (`docs/KNOWN_ISSUES.md` §Blockers).
+- Verification level of the above (ASSERTED / BUILD_VERIFIED / SERVER_VERIFIED / USER_ATTESTED / PARTIAL / UNVERIFIED): **PARTIAL / CONTESTED**. Build `BUILD_VERIFIED`; placement/render/sneak/migration/trapped/break-half are `USER_ATTESTED`; `correctFacing`/`shouldRefresh`/client `StateMap` remain open; no dedicated-server test cited.
+- Evidence summary (paths/record IDs): `staging/_audit/baubles-friendlychests.md` §B–§J; `MIXIN-009`, `MIXIN-010`, `MIXIN-011`, `REG-007`, `REG-010`, `TE-002`, `TE-006`, `TE-013`, `API-003`; `staging/07_DOCUMENTATION_CONFLICTS.md` §1.3.
+- Last updated (from source docs): `NOT STATED` (dates are 2026-09-13 user test / session entries).
+- Contradictions in status (link conflicts): CONFLICT-016 (awaiting test vs ALL CHECKS PASSED), CONFLICT-017 (test instance `1.8.9(6)` vs `1.8.9(9)`), CONFLICT-018 (ARCHITECTURE §5 "NOT yet implemented" vs PORT_STATUS implemented), CONFLICT-019 (Session 8 fix vs superseded by Session 9), CONFLICT-020 (uncertain behaviors vs "None confirmed"), CONFLICT-021 (scope per-mod ASM claim vs no 1.8.9 targets) — all in `staging/07_DOCUMENTATION_CONFLICTS.md` §1.3. Not resolved.
