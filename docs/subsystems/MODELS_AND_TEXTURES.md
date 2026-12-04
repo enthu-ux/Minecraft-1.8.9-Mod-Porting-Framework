@@ -35,8 +35,8 @@ Animated strip (h≠w)? → ship .png.mcmeta {"animation":{}}
 - Bind item models at the **end of preInit** (`MODEL-020`).
 - Install dynamic models in `ModelBakeEvent` against the **blockstate MRL** (`MODEL-007`).
 - `registerItemVariants`/`addVariantName` for every mesh-returnable MRL (`MODEL-021`).
-- A custom `StateMap` can suppress the `inventory` variant → items become missingno; ensure the item path still resolves (`MODEL-022`, `PARTIAL`).
-- `IModel.bake` returns `IFlexibleBakedModel` (`MODEL-023`, `PARTIAL`).
+- A custom `StateMap` can suppress the `inventory` variant → items become missingno; ensure the item path still resolves (`MODEL-022`, `PARTIALLY_VERIFIED`).
+- `IModel.bake` returns `IFlexibleBakedModel` (`MODEL-023`, `PARTIALLY_VERIFIED`).
 
 ### 2.4 Textures / atlas
 - One atlas for blocks+items; register non-JSON textures on `TextureStitchEvent.Pre` (`MODEL-011`, `RENDER-019`).
@@ -64,7 +64,7 @@ Animated strip (h≠w)? → ship .png.mcmeta {"animation":{}}
 
 - Model parser rules are engine-level and independently observed in ≥5 ports → `[V]`.
 - Held/inventory transforms: `USER` (in-game appearance).
-- `MODEL-022`/`MODEL-023` and UV bleed (`MODEL-025`) are `PARTIAL`/workaround.
+- `MODEL-022`/`MODEL-023` and UV bleed (`MODEL-025`) are `PARTIALLY_VERIFIED`/workaround.
 
 ## 5. Missing verification
 

@@ -39,7 +39,7 @@ Cross-side event?
 
 - Instance registration works: runtime "Migrated" lines appeared after the fix (`MIXIN-010`) → `USER`.
 - Field-vs-getter: verified with `javap` (`API-010`) → `[V]`.
-- Capability attach: probe-driven, mechanism `UNRESOLVED` (`REG-012`) → `PARTIAL`.
+- Capability attach: probe-driven, mechanism `UNRESOLVED` (`REG-012`) → `PARTIALLY_VERIFIED`.
 
 ## 5. Missing verification
 

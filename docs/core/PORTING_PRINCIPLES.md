@@ -3,7 +3,7 @@
 
 - **Status:** populated from the approved architecture (`staging/08_FINAL_DOCUMENTATION_ARCHITECTURE.md`).
 - **Evidence base:** `staging/01_UNIVERSAL_CANDIDATES.md` (candidates `U-001`…`U-024`) and the 216 records in `staging/extractions/`. Every rule below cites the evidence it is derived from.
-- **Scope:** durable, cross-mod principles and rules. This document **does not** restate API facts (→ `TARGET_ENVIRONMENT.md` and the planned `docs/reference/*`), implementation recipes (→ planned `docs/subsystems/*`), or build steps (→ `VALIDATION_AND_TESTING.md`).
+- **Scope:** durable, cross-mod principles and rules. This document **does not** restate API facts (→ `TARGET_ENVIRONMENT.md` and `docs/reference/*`), implementation recipes (→ `docs/subsystems/*`), or build steps (→ `VALIDATION_AND_TESTING.md`).
 - **Unresolved items are marked** `UNRESOLVED`; nothing is invented to fill gaps.
 
 ---

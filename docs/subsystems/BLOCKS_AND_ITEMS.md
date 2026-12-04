@@ -62,7 +62,7 @@ Blocks/items register in preInit (see `REGISTRIES_AND_LIFECYCLE.md`); names lowe
 ## 5. Missing verification
 
 - OpenBlocks tank emptiness-drop root cause — `UNRESOLVED` (`TE-011`).
-- Inventory-brightness runtime parity (`ITEM-016`) — `PARTIAL`.
+- Inventory-brightness runtime parity (`ITEM-016`) — `PARTIALLY_VERIFIED`.
 
 ## 6. References
 

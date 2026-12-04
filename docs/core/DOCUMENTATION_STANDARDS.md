@@ -33,7 +33,7 @@ Every fact, rule, recipe, or status lives in **exactly one** document — its **
 | Subsystem recipes/decision trees | `docs/subsystems/<file>.md` |
 | Failed approaches | `docs/REJECTED_APPROACHES.md` |
 | Open gaps & conflict summaries | `docs/KNOWN_LIMITATIONS.md` |
-| Per-mod architecture/status/deviations | `mods/<mod>.md` |
+| Per-mod architecture/status/deviations | `mods/<mod>/` — the seven files (see `mods/_TEMPLATE.md`) |
 | Raw evidence | `staging/` (frozen) |
 
 ## 3. The knowledge record format
@@ -85,7 +85,7 @@ Every reusable solution states its applicability class (see `PORTING_PRINCIPLES.
 
 ## 8. Mod documentation standards
 
-Each `mods/<mod>.md` contains **only** mod-specific content:
+Each `mods/<mod>/` directory holds **only** mod-specific content, split across the seven files defined in `mods/_TEMPLATE.md` (`STATUS`, `SOURCE_ARCHITECTURE`, `PORTING_PLAN`, `IMPLEMENTATION_NOTES`, `KNOWN_ISSUES`, `TESTING`, `DECISIONS`):
 - identity and provenance (upstream version, source tree, licence status);
 - target baseline (or documented deviation);
 - architecture summary;
@@ -119,7 +119,7 @@ If content appears to belong in two, it belongs in one and is referenced from th
 
 ## 11. Maintenance process
 
-1. New knowledge → add a record to `staging/extractions/<subsystem>.md` (template §3).
+1. New knowledge → **append** a record to `staging/extractions/<subsystem>.md` (template §3), then update the derived live document. Never rewrite an existing frozen record (§12).
 2. If it is a vanilla/Forge fact → add to the matching reference doc.
 3. If it is a recipe → add to the matching subsystem doc.
 4. If it is a failure → add to `REJECTED_APPROACHES.md`.
@@ -127,7 +127,18 @@ If content appears to belong in two, it belongs in one and is referenced from th
 6. If it is mod-specific → add to the mod doc only.
 7. Promote to universal only with ≥2 independent mods and a corroborated cause.
 
-## 12. Review checklist (per document change)
+## 12. Frozen evidence and corrections (append-only)
+
+`staging/` is the frozen evidence layer (`staging/00`…`10`, `_audit/`, `extractions/`). It is **append-only**:
+
+- Never silently rewrite or delete an original extracted finding.
+- Never delete an old failed approach because a better solution was later found.
+- Record corrections and superseding findings **separately**, as new entries that reference the old ones.
+- Preserve original evidence references (paths, hashes, record IDs).
+- When evidence changes, update the **derived** live documents (`docs/`, `mods/`) and annotate the frozen entry — do not edit the frozen entry to match.
+- Map historical verification labels when restating them; do not rewrite them (`VALIDATION_AND_TESTING.md` §2.4).
+
+## 13. Review checklist (per document change)
 
 - [ ] The fact has exactly one home.
 - [ ] Other locations reference, not copy.
@@ -137,7 +148,7 @@ If content appears to belong in two, it belongs in one and is referenced from th
 - [ ] Evidence is cited by ID/path.
 - [ ] No invented API/method/field/behaviour.
 
-## 13. References
+## 14. References
 
 - `staging/08_FINAL_DOCUMENTATION_ARCHITECTURE.md` — the approved structure.
 - `docs/core/PORTING_PRINCIPLES.md` — principle 7 in rule form.

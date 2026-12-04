@@ -13,23 +13,51 @@ To ensure a port claim is only as strong as its evidence. This implements projec
 
 ## 2. Verification taxonomy (single authoritative home)
 
-Use exactly these labels. **Never** promote a claim to a stronger label without the corresponding evidence.
+Verification has **two independent axes**. Keep them separate: an API that is confirmed to exist is not a feature that is verified to work.
+
+### 2.1 Feature verification — did the feature work?
+
+Canonical vocabulary. Use exactly these labels; **never** promote a claim to a stronger one without the corresponding evidence.
 
 | Label | Meaning | Minimum evidence |
 |---|---|---|
 | `ASSERTED` | Stated in documentation only. | the document text |
-| `BUILD_VERIFIED` | Compiles and reobfuscates. | build log `BUILD SUCCESSFUL`; reobf `javap` gate (§4) |
+| `BUILD_VERIFIED` | Compiles and reobfuscates. | build log `BUILD SUCCESSFUL`; reobf `javap` gate (§3) |
 | `SERVER_VERIFIED` | A dedicated server starts and the feature's server path runs. | `runServer` smoke log / boot line / harness output |
 | `USER_ATTESTED` | An in-game result reported by the user (the observed ceiling; no agent client test exists in the corpus). | user statement recorded with date |
 | `PARTIALLY_VERIFIED` | Only some conditions tested. | evidence covering part of the claim |
 | `UNVERIFIED` | Proposed or assumed; insufficient evidence. | none |
 | `REJECTED` | Investigated and found incorrect. | the failure + replacement |
 
-Additional strict rules:
+### 2.2 Source / API confirmation — does the API or mechanism exist as claimed?
+
+Separate axis for target-source / mapping / `javap` investigation:
+
+| Label | Meaning |
+|---|---|
+| `SOURCE_CONFIRMED` | Present/absent with the claimed signature, confirmed by the target source, `javap`, or `stable_22` mappings (the historical `[V]` marker). |
+| `SOURCE_UNCONFIRMED` | Not yet confirmed against the target. |
+| `SOURCE_REJECTED` | Confirmed absent or different from the claim. |
+
+An API that is `SOURCE_CONFIRMED` does **not** make the feature using it `BUILD_VERIFIED` / `SERVER_VERIFIED` / `USER_ATTESTED`. Record both axes when relevant (`templates/SOLUTION_RECORD.md`).
+
+### 2.3 Strict rules
 - **Compile success is never runtime verification.** A green build is `BUILD_VERIFIED` only.
 - **Server boot is never gameplay verification.** `Done (…)` ≠ the feature works; it is `SERVER_VERIFIED` only.
-- **"User-verified" in a source doc is `USER_ATTESTED`, not `VERIFIED`.** The audit found repeated "user-verified" claims contradicted by "pending" in the same file set (`staging/07`).
-- `VERIFIED` / `RUNTIME_VERIFIED` (from the extraction records) map to: `VERIFIED` = supported by the strongest available evidence in the target; `RUNTIME_VERIFIED` = actual runtime test (server or client). Do not use them loosely.
+- **"User-verified" in a source doc is `USER_ATTESTED`** — not `VERIFIED`, not `BUILD_VERIFIED`.
+- An `ASSERTED` claim is never a verification result.
+
+### 2.4 Historical terminology (migration)
+
+Older documents and the **frozen** `staging/extractions/` records use labels that are not canonical. Map them when restating; do not rewrite the frozen records (`DOCUMENTATION_STANDARDS.md` §Frozen evidence).
+
+| Historical | Canonical |
+|---|---|
+| `VERIFIED` | the strongest label actually supported (`SERVER_VERIFIED` / `USER_ATTESTED` / `BUILD_VERIFIED`); if unclear, `UNVERIFIED` |
+| `RUNTIME_VERIFIED` | `SERVER_VERIFIED` if a server ran it; `USER_ATTESTED` if only a user observed it |
+| `PARTIAL` | `PARTIALLY_VERIFIED` |
+| `[V]` | `SOURCE_CONFIRMED` (source/API axis) |
+| `UNRESOLVED` | not a verification label — a status meaning "no established cause/solution" |
 
 ## 3. The build ritual
 

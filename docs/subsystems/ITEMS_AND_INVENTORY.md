@@ -32,7 +32,7 @@ These are **mod-specific** patterns (offhand backport), recorded as the worked e
 | NBT slot id | 1.9 serialises offhand to slot **150**, written `(byte)(k+150)` → stored as **−106**. Inject into `writeToNBT`/`readFromNBT`. | `ITEM-003` |
 | Lifecycle injections | Inject `dropAllItems`, `copyInventory`, `clear` to include the offhand. | `ITEM-004` |
 | GUI slot | `Slot(wrapper,0,77,62)` at container index 45; the 1.8.9 jar lacks the shield sprite → override the inventory texture. | `ITEM-005`, `GUI-007` |
-| Rendering | Mirror the vanilla right-hand chain and pre-set `heldItemLeft=1`; first-person placement residual is `PARTIAL`. | `ITEM-006` |
+| Rendering | Mirror the vanilla right-hand chain and pre-set `heldItemLeft=1`; first-person placement residual is `PARTIALLY_VERIFIED`. | `ITEM-006` |
 | Coverage gaps | `storeItemStack` pickup-merge and pickup animation deferred. | `ITEM-007` |
 
 ## 5. Baubles (mod-specific deviation)
@@ -43,9 +43,9 @@ These are **mod-specific** patterns (offhand backport), recorded as the worked e
 ## 6. Verification
 
 - `ITEM-001/003/005` → `USER` (offhand M2/M4 user-verified).
-- `ITEM-006` → `PARTIAL` (third-person fixed; first-person residual).
+- `ITEM-006` → `PARTIALLY_VERIFIED` (third-person fixed; first-person residual).
 - `ITEM-008` → `USER` (user-directed).
-- `ITEM-009` → `PARTIAL` (mechanism unresolved).
+- `ITEM-009` → `PARTIALLY_VERIFIED` (mechanism unresolved).
 
 ## 7. Missing verification
 

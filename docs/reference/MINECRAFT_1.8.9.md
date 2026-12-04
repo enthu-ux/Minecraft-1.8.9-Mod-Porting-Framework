@@ -7,7 +7,7 @@
 - **Rule:** a fact is only listed here with a source reference; missing verification is flagged `UNVERIFIED`/`UNRESOLVED`. Nothing is invented.
 - **Scope:** vanilla internals only. Implementation recipes → `docs/subsystems/*`.
 
-**Verification shorthand:** `[V]` = verified against target sources/`javap` (per cited record); `BUILD` = compile/reobf evidence; `USER` = user-attested runtime; `PARTIAL` = some conditions; `UNRESOLVED` = not established.
+**Verification shorthand:** `[V]` = verified against target sources/`javap` (per cited record); `BUILD` = compile/reobf evidence; `USER` = user-attested runtime; `PARTIALLY_VERIFIED` = some conditions; `UNRESOLVED` = not established.
 
 ---
 
@@ -19,9 +19,9 @@
 | `ItemStack.stackTagCompound` is **private** | Use `hasTagCompound()` / `getTagCompound()` / `setTagCompound()` / `setTagInfo()`. | `API-011` | `[V]` |
 | `Item.getRegistryName()` / `Block.getRegistryName()` return **`String`** | Not `ResourceLocation`. Wrap with `new ResourceLocation(getRegistryName())`. | `API-009` | `[V]` |
 | Item NBT keys for `ItemStackHandler` | `"Items"` / `"Size"`; treat `null` as empty; null-guard every slot read. | `ITEM-013` | `[V]` |
-| `ItemArmor.getColorFromItemStack` calls `getColor()` unconditionally | Only a **negative** return means "no tint"; otherwise the armour colour is applied. | `ITEM-012` | `PARTIAL` (fix recorded; user retest pending) |
+| `ItemArmor.getColorFromItemStack` calls `getColor()` unconditionally | Only a **negative** return means "no tint"; otherwise the armour colour is applied. | `ITEM-012` | `PARTIALLY_VERIFIED` (fix recorded; user retest pending) |
 | No `ItemColors` / `BlockColors` registries | 1.9+. Item tint = `Item.getColorFromItemStack(stack, tintIndex)` (negative = none); block tint = `Block.colorMultiplier(World, BlockPos, int)`. | `ITEM-018` | `[V]` |
-| `RenderItem` overwrites baked vertex colours | `RenderItem.renderQuads` applies `LightUtil.renderQuadColor`; baked per-vertex colour is lost/double-darkened. Preserve via `setQuadColored()`/`IColoredBakedQuad`, or supply shade through the tint index. | `ITEM-011`, `ITEM-016` | `USER`/`PARTIAL` |
+| `RenderItem` overwrites baked vertex colours | `RenderItem.renderQuads` applies `LightUtil.renderQuadColor`; baked per-vertex colour is lost/double-darkened. Preserve via `setQuadColored()`/`IColoredBakedQuad`, or supply shade through the tint index. | `ITEM-011`, `ITEM-016` | `USER`/`PARTIALLY_VERIFIED` |
 | Item model per-meta cache | `ItemModelMesher`'s per-meta cache is consulted before the mesh, so registering only meta 0 pins that sprite for all metas; register every meta/variant. A damageable item collapses meta (`getMetadata` → 0). | `ITEM-017` | `[V]` |
 
 ## 2. Block state, models, and textures (engine rules)
@@ -34,8 +34,8 @@
 | Sub-cube item models are elements-only (no parent) | With explicit `display` (otherwise identity transform, full-size in hand). | `MODEL-004` | `[V]` |
 | Blockstate `"model"` refs are relative to `models/block/` | `ForgeBlockStateV1.Variant.Deserializer#getBlockLocation` prepends `block/`; writing it explicitly yields `models/block/block/...`. Model `"parent"` is a full path. | `MODEL-005` | `[V]` |
 | Blockstate must enumerate every active variant combination | A missing combination bakes no model. | `MODEL-006` | `[V]` |
-| Bake is keyed by the **blockstate** `ModelResourceLocation` | Not the model file; a wrong registry-name string silently installs nothing. `registerItemVariants` is required for every mesh-returnable MRL. | `MODEL-007`, `MODEL-021`, `RENDER-005` | `[V]`/`PARTIAL` |
-| `IModel.bake` returns `IFlexibleBakedModel` | Not `IBakedModel`. | `MODEL-023` | `PARTIAL` |
+| Bake is keyed by the **blockstate** `ModelResourceLocation` | Not the model file; a wrong registry-name string silently installs nothing. `registerItemVariants` is required for every mesh-returnable MRL. | `MODEL-007`, `MODEL-021`, `RENDER-005` | `[V]`/`PARTIALLY_VERIFIED` |
+| `IModel.bake` returns `IFlexibleBakedModel` | Not `IBakedModel`. | `MODEL-023` | `PARTIALLY_VERIFIED` |
 | 1.8.9 has one stitched atlas for blocks **and** items | `getTextureType()` is gone. Textures referenced only by lazily-baked models are **not** auto-stitched; register them on `TextureStitchEvent.Pre` (`TextureMap.registerSprite`). | `MODEL-011`, `RENDER-019` | `[V]` |
 | Registering the same file twice orphans the first sprite | `registerSprite` caches by location **string** but looks up by location **object**; share one sprite per file. | `MODEL-014` | `[V]` |
 | Atlas rejects non-square / invalid textures | Square sprites expected; a height≠width strip must ship a `.png.mcmeta` (`{"animation":{}}`). | `MODEL-012`, `MODEL-013`, `RENDER-022` | `[V]` |
@@ -61,7 +61,7 @@
 | `LayerHeldItem` applies an extra `0.375` scale to `renderType == 2` ItemBlocks | Do not double-apply. Correct render type for a machine block is `3`. | `ITEM-015` | `[V]` |
 | TESR renders a frame late during chunk-mesh rebuild | F3+A flicker; unfixable in a TESR — move the overlay into the chunk pipeline (`ISmartBlockModel` over `ExtendedBlockState`). | `RENDER-021` | `USER` |
 | Render layers | `SOLID` opaque, `CUTOUT` cutout, `TRANSLUCENT` blending; set via `getBlockLayer()`. Baked JSON has no per-layer alpha — bake alpha into PNGs. | `RENDER-015` | `USER` |
-| `uvLocked=false` + half-texel UV inset; `"ao": false` | Atlas-edge bleed for tightly packed sprites; crossed plant quads need `ao:false`. Workaround. | `MODEL-025` | `PARTIAL` |
+| `uvLocked=false` + half-texel UV inset; `"ao": false` | Atlas-edge bleed for tightly packed sprites; crossed plant quads need `ao:false`. Workaround. | `MODEL-025` | `PARTIALLY_VERIFIED` |
 
 ## 4. Block/ITEMS rendering transform (`display`)
 
@@ -122,9 +122,9 @@ These facts come from a **from-scratch reimplementation** studied against real 1
 ## 8. Known missing verification (this reference is not complete)
 
 - `GlStateManager` *caching* root cause (`RENDER-006/007`) — `UNRESOLVED`.
-- `IModel.bake` return type and custom `StateMap`→inventory-variant mechanism (`MODEL-022/023`) — `PARTIAL`.
+- `IModel.bake` return type and custom `StateMap`→inventory-variant mechanism (`MODEL-022/023`) — `PARTIALLY_VERIFIED`.
 - `TextureStitchEvent.Pre`-vs-bake ordering — undocumented.
-- First-person offhand placement (`ITEM-006`) — `PARTIAL`.
+- First-person offhand placement (`ITEM-006`) — `PARTIALLY_VERIFIED`.
 - `worldgen` fdlibm exactness — assumption.
 
 ## 9. References

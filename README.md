@@ -6,6 +6,8 @@ It is packaged as an AI coding-agent skill plus a body of technical documentatio
 
 **Target baseline:** Minecraft 1.8.9 · Forge 11.15.1.2318 · MCP `stable_22` · JDK 8 · ForgeGradle 2.1 · Gradle 2.7.
 
+**Framework version:** 0.1.0 (see `VERSION` and `CHANGELOG.md`).
+
 ---
 
 ## The skill
@@ -22,11 +24,22 @@ When OpenCode is started in this repository, the skill is discovered automatical
 
 ### Installing it elsewhere
 
-OpenCode searches for skills in `.opencode/skills` (project), `~/.config/opencode/skills`, `~/.claude/skills`, and `~/.agents/skills` (global). Because the skill's paths are relative to the **framework root**, keep `SKILL.md` together with `docs/`, `mods/`, and `staging/`:
+OpenCode discovers project skills under `.opencode/skills/`, and global skills under `~/.config/opencode/skills/` (also `~/.claude/skills`, `~/.agents/skills`).
 
-- **Project-local** (default): use this repository as the working directory.
-- **Global (user-wide)**: copy the whole framework root to `~/.config/opencode/skills/minecraft-189-mod-porting/` so `SKILL.md` and its documentation are siblings.
-- **Extra source**: add the directory that contains `minecraft-189-mod-porting/SKILL.md` to the `skills` array in `opencode.json(c)`.
+- **Project-local (default):** start OpenCode with this repository as the working directory — `.opencode/skills/minecraft-189-mod-porting/SKILL.md` is found automatically.
+- **Global (user-wide):** OpenCode expects the file at `<global-skills>/minecraft-189-mod-porting/SKILL.md`. **Do not copy the repository root as-is** — that nests `.opencode/skills/...` and will not be discovered. Instead, copy the skill file and place its supporting documentation **beside it**, so the skill's relative paths resolve:
+  ```
+  <global-skills>/minecraft-189-mod-porting/
+      SKILL.md
+      docs/
+      mods/
+      staging/
+      templates/
+  ```
+  where `<global-skills>` is `~/.config/opencode/skills`, `~/.claude/skills`, or `~/.agents/skills`. This is currently a manual copy.
+- **Extra source:** alternatively, add a directory that contains `minecraft-189-mod-porting/SKILL.md` to the `skills` array in `opencode.json(c)`.
+
+**Path resolution:** `SKILL.md` resolves its paths from the **framework root** — the directory containing `docs/`, `mods/`, `staging/`, `templates/` and `SKILL.md` itself (OpenCode supplies the skill's base directory). In the project-local layout that is this repository root; in the global layout it is the `minecraft-189-mod-porting/` directory above. Do **not** assume the current working directory is the framework root — verify by loading the skill from the repository root and from a nested mod project directory.
 
 To hide the skill from automatic discovery but still load it on demand, set `metadata: { "opencode/autoinvoke": false }` in the frontmatter (or `disable-model-invocation: true`).
 
@@ -72,6 +85,12 @@ The skill drives seven phases: **Initial investigation → Source analysis → P
 - Framework documents cite evidence by **record ID** (`BUILD-*`, `MODEL-*`, `RENDER-*`, `REG-*`, `NET-*`, `ENERGY-*`, `COMPAT-*`, `TE-*`, `MIXIN-*`, `ITEM-*`, `GUI-*`, `WORLDGEN-*`, `API-*`).
 - Contradictions are recorded, never silently resolved (`staging/07_DOCUMENTATION_CONFLICTS.md`); open gaps are marked `UNRESOLVED`.
 - The audit and all population stages were **read-only with respect to mod source code**.
+
+## Project files
+
+- `VERSION`, `CHANGELOG.md` — framework versioning.
+- `LICENSE` (MIT) and `NOTICE.md` — cover the framework's **own** material only; upstream mod material is not covered.
+- `tools/check-docs.ps1` — checks internal links, obsolete verification labels, and duplicate knowledge IDs (`pwsh -File tools/check-docs.ps1`).
 
 ## Maintaining the framework
 

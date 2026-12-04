@@ -1,7 +1,7 @@
 # TESTING — Mekanism
 
 > Status and verification are kept separate (`docs/core/VALIDATION_AND_TESTING.md` §2). Verification labels:
-> `ASSERTED` / `BUILD_VERIFIED` / `SERVER_VERIFIED` / `USER_ATTESTED` / `PARTIAL` / `UNVERIFIED`. Client
+> `ASSERTED` / `BUILD_VERIFIED` / `SERVER_VERIFIED` / `USER_ATTESTED` / `PARTIALLY_VERIFIED` / `UNVERIFIED` / `REJECTED`. Client
 > behaviour is **never** `VERIFIED` by an agent run — the corpus contains **no agent-run client test**
 > (`staging/00_DOCUMENTATION_INVENTORY.md` §0.2, §3). Evidence: `staging/_audit/mekanism.md` §J; records.
 

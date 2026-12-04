@@ -9,7 +9,7 @@ Route your work through the framework's documentation. **Do not rely on memory o
 
 ## Framework root and path rule
 
-All paths in this skill are relative to the **framework root** — the repository working directory containing `docs/`, `mods/`, and `staging/`. Resolve every path below against that root.
+The **framework root** is the directory that contains this `SKILL.md` together with the `docs/`, `mods/`, `staging/`, and `templates/` folders (OpenCode supplies the skill's base directory). Resolve every path below against that root — **do not assume it is the current working directory**. In a project-local install the framework root is the repository root; in a global install it is the skill directory; a mod project may be the working directory while the docs still resolve from the skill's base.
 
 ## Document map (read only what you need)
 

@@ -35,7 +35,7 @@
 |---|---|---|---|
 | `EventBus.register(Class)` silently registers **nothing** | It inspects the `Class` object, finds no `@SubscribeEvent`, and no-ops without error. Register an **instance** with instance `@SubscribeEvent` methods. | `REG-007`, `MIXIN-010` | runtime "Migrated" lines |
 | Events expose **public fields**, not getters | e.g. `WorldEvent.world`, `ConfigChangedEvent.modID`, `GuiOpenEvent.gui`, `PlaySoundEvent`. `event.getWorld()` etc. do not exist. | `API-010` | `[V]` via `javap` |
-| Capability attach asymmetry | Subscribing to the nested `AttachCapabilitiesEvent.Item` did **not fire** in one port; subscribing to the parent `AttachCapabilitiesEvent` + `instanceof Item` worked. **Exact mechanism `UNRESOLVED`.** | `REG-012`, `ITEM-009` | `PARTIAL` (probe-driven) |
+| Capability attach asymmetry | Subscribing to the nested `AttachCapabilitiesEvent.Item` did **not fire** in one port; subscribing to the parent `AttachCapabilitiesEvent` + `instanceof Item` worked. **Exact mechanism `UNRESOLVED`.** | `REG-012`, `ITEM-009` | `PARTIALLY_VERIFIED` (probe-driven) |
 | `Capability` has no `cast()` in 1.8.9 | Use an unchecked `(T)` cast. | `REG-013`, `ITEM-010` | `[V]` absent |
 
 ## 4. Client/server separation (Forge enforcement)
@@ -65,7 +65,7 @@
 | Capability API present | `forge.common.capabilities.*`: `CapabilityManager`, `@CapabilityInject`, `ICapabilityProvider` all present. | `REG-013`, `ENERGY-007` | `[V]` |
 | No `Capability.cast()` | See §3. | `REG-013` | `[V]` |
 | `ITEM_HANDLER_CAPABILITY` registered but **not attached to players** | Forge 1.8.9 only registers it; `player.getCapability(ITEM_HANDLER_CAPABILITY)` returns null. Wrap the player inventory (`new PlayerMainInvWrapper(player.inventory)`). | `ENERGY-007`, `GUI-006` | deploy-verified |
-| Capability attach to items | See the parent-event workaround in §3. | `REG-012` | `PARTIAL` |
+| Capability attach to items | See the parent-event workaround in §3. | `REG-012` | `PARTIALLY_VERIFIED` |
 
 ## 7. Energy (target-relevant)
 
@@ -99,7 +99,7 @@
 
 | Fact | Detail | Evidence | Status |
 |---|---|---|---|
-| `Loader.isModLoaded` | Guard optional integrations; keep bodies reflective/no-op and try-caught. | `COMPAT-006` | `BUILD`; runtime `PARTIAL` |
+| `Loader.isModLoaded` | Guard optional integrations; keep bodies reflective/no-op and try-caught. | `COMPAT-006` | `BUILD`; runtime `PARTIALLY_VERIFIED` |
 | Hard dependency gate | A hard `required-after:mixinbooter` produces a clean missing-dependency screen rather than a `ClassCastException`. | `MIXIN-007` | runtime |
 
 ## 11. Known missing verification

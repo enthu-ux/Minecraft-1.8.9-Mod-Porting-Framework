@@ -40,8 +40,9 @@
 - Record cross-references: <…>
 
 ## Verification status
-<One or more: VERIFIED / RUNTIME_VERIFIED / SERVER_VERIFIED / BUILD_VERIFIED / PARTIALLY_VERIFIED / UNVERIFIED / REJECTED>
-- Justification: <…>  (compile success is never runtime verification — docs/core/VALIDATION_AND_TESTING.md §2)
+- Feature verification (canonical, one of): `ASSERTED` / `BUILD_VERIFIED` / `SERVER_VERIFIED` / `USER_ATTESTED` / `PARTIALLY_VERIFIED` / `UNVERIFIED` / `REJECTED`
+- Source / API confirmation (one of): `SOURCE_CONFIRMED` / `SOURCE_UNCONFIRMED` / `SOURCE_REJECTED` — method: <target source / javap / stable_22 mappings / runtime>
+- Justification: <…>  (compile success is never runtime verification; `SERVER_VERIFIED` is not gameplay — docs/core/VALIDATION_AND_TESTING.md §2)
 
 ## Applicability
 - Universal: <yes/no — evidence>

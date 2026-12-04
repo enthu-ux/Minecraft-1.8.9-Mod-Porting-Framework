@@ -67,7 +67,7 @@ Entity model                             → RendererLivingEntity / IRenderFacto
 - `RENDER-001/002/003/007/008` → `[V]` engine facts.
 - Held transforms, layer fixes → `USER`.
 - `RENDER-020` (baked cable) first attempt → **REJECTED**; later attempt accepted via `ISmartBlockModel` (jar + user test).
-- `RENDER-016` client visual was `UNVERIFIED` at audit time (`PARTIAL`).
+- `RENDER-016` client visual was `UNVERIFIED` at audit time (`PARTIALLY_VERIFIED`).
 
 ## 5. Missing verification
 

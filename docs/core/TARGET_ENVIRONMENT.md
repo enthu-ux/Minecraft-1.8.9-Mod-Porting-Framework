@@ -3,7 +3,7 @@
 
 - **Status:** populated from the approved architecture (`staging/08_FINAL_DOCUMENTATION_ARCHITECTURE.md`).
 - **Evidence base:** `staging/extractions/` (records `BUILD-001`, `REG-*`, `API-*`, `MODEL-*`, `RENDER-*`, `TE-*`, `NET-*`, `ENERGY-*`, `COMPAT-*`), `staging/03_VERSION_SPECIFIC_KNOWLEDGE.md`, `staging/02_SUBSYSTEM_PATTERNS.md`.
-- **Scope:** the authoritative statement of *what the target is* and *what the target does and does not have*. Deeper per-API detail belongs in the planned `docs/reference/MINECRAFT_1.8.9.md` and `docs/reference/FORGE_1.8.9.md`; this document defines the baseline and the capability map, and owns the absent-API list.
+- **Scope:** the authoritative statement of *what the target is* and *what the target does and does not have*. Deeper per-API detail lives in `docs/reference/MINECRAFT_1.8.9.md`, `docs/reference/FORGE_1.8.9.md`, and `docs/reference/MAPPINGS_AND_API_DISCOVERY.md`; this document defines the baseline and the capability map, and owns the absent-API list.
 - **Unresolved items are marked** `UNRESOLVED`; no fact is invented.
 
 ---
@@ -40,7 +40,7 @@ The target is *verified* when its concrete facts have been established by author
 
 ## 4. Target capability map
 
-Each row names a capability, its 1.8.9 status, and the authoritative record IDs. **The per-API mechanics live in the planned reference docs; this table is the index.**
+Each row names a capability, its 1.8.9 status, and the authoritative record IDs. **The per-API mechanics live in the `docs/reference/*` documents; this list is the index.**
 
 ### 4.1 Present on 1.8.9 (use them)
 - **Forge registry via `GameRegistry`** + `setRegistryName`; lowercase names; `GameData` mod-id prefixing (`REG-015`).
@@ -108,7 +108,7 @@ Recorded deviations (do not copy silently):
 - **BuildCraft source README** claims Java 11 for the 1.5.2 source, unrelated to the 1.8.9 port (`staging/07`).
 - **brainstorming** is a from-scratch reimplementation, not a Forge mod (`staging/04`).
 
-Any new deviation must be documented in the mod's own document (`mods/<mod>.md`) with the reason and evidence.
+Any new deviation must be documented in the mod's own documentation (`mods/<mod>/`, e.g. `DECISIONS.md`) with the reason and evidence.
 
 ## 7. How to change the target (policy)
 
@@ -133,6 +133,6 @@ Do **not** upgrade "quietly" or mix targets across a port.
 - `PORTING_PRINCIPLES.md` §4.F/§4.G — rules that depend on these facts.
 - `VALIDATION_AND_TESTING.md` — how to set up and verify the environment.
 - `staging/03_VERSION_SPECIFIC_KNOWLEDGE.md` — target-version facts and source→target deltas.
-- **Planned:** `docs/reference/MINECRAFT_1.8.9.md` (vanilla detail), `docs/reference/FORGE_1.8.9.md` (Forge detail).
+- `docs/reference/MINECRAFT_1.8.9.md`, `docs/reference/FORGE_1.8.9.md`, `docs/reference/MAPPINGS_AND_API_DISCOVERY.md` — the per-API detail.
 
 *Populated from the approved architecture; no technical fact invented. Unresolved items marked.*

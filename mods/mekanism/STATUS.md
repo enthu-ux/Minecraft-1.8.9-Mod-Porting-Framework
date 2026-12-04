@@ -50,15 +50,15 @@
   (`staging/_audit/mekanism.md` §C, §E)
 - **Known blockers:** `STATE.md`: "None remaining." `PORTING_STATUS.md` → "Blocked": "(none currently)".
   Genuine gating work remains the not-started audits above (recorded, not resolved).
-- **Verification level of the above (ASSERTED / BUILD_VERIFIED / SERVER_VERIFIED / USER_ATTESTED / PARTIAL /
-  UNVERIFIED):**
+- **Verification level of the above (ASSERTED / BUILD_VERIFIED / SERVER_VERIFIED / USER_ATTESTED / PARTIALLY_VERIFIED /
+  UNVERIFIED / REJECTED):**
   - Build: `BUILD_VERIFIED` — toolchain compiles; `--offline` build green (`BUILD-012`, `BUILD-013`,
     `BUILD-014`).
   - Dedicated-server boot/smoke: `SERVER_VERIFIED` (documentation-asserted; see `TESTING.md` for the
     nuance that `runServer-stdout.log` does not itself contain the `Done (` line).
   - Client/gameplay: `USER_ATTESTED` for P0-7 (portable-teleporter disconnect) and P0-8 (Factory Installer)
     ("user-verified"); no agent-run client test exists in the corpus.
-  - Overall: `PARTIAL` — client rendering/asset parity and per-feature gameplay parity audits are **not
+  - Overall: `PARTIALLY_VERIFIED` — client rendering/asset parity and per-feature gameplay parity audits are **not
     started** (`PORTING_STATUS.md`).
 - **Evidence summary (paths/record IDs):** `mekanism/PORTING/{STATE,PORTING_STATUS,PORTING_LOG,FEATURE_LEDGER,
   TEST_MATRIX,API_DELTA,ASSUMPTIONS,BUILD_AND_DEPLOY}.md`; `mekanism/PORTING/evidence/runServer-{stdout,stderr}.log`;

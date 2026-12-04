@@ -17,7 +17,7 @@ Copy this field structure into each `mods/<mod>/<FILE>.md`. Populate only from e
 - Current milestone:
 - Remaining work:
 - Known blockers:
-- Verification level of the above (ASSERTED / BUILD_VERIFIED / SERVER_VERIFIED / USER_ATTESTED / PARTIAL / UNVERIFIED):
+- Verification level of the above (ASSERTED / BUILD_VERIFIED / SERVER_VERIFIED / USER_ATTESTED / PARTIALLY_VERIFIED / UNVERIFIED / REJECTED):
 - Evidence summary (paths/record IDs):
 - Last updated (from source docs):
 - Contradictions in status (link conflicts):

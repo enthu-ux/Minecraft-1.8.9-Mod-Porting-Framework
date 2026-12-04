@@ -82,7 +82,7 @@ A **deviation** is any place the port does not reproduce source behaviour or arc
 4. Whether it affects save compatibility, networking, or balance.
 5. Verification status.
 
-Examples of documented deviations: offhand additive storage instead of a unified index (`ITEM-001`); Baubles' 8-slot temporary deviation (`ITEM-008`); EU's "source quirks stay unfixed" policy; JEI's world-independent tint deviation (`ITEM-018`). Mod deviations live in the mod's own document (`mods/<mod>.md`), not here.
+Examples of documented deviations: offhand additive storage instead of a unified index (`ITEM-001`); Baubles' 8-slot temporary deviation (`ITEM-008`); EU's "source quirks stay unfixed" policy; JEI's world-independent tint deviation (`ITEM-018`). Mod deviations live in the mod's own document (`mods/<mod>/`), not here.
 
 ## 7. Competing sources (multiple ports of one mod)
 

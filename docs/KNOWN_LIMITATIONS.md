@@ -19,7 +19,7 @@ Investigation: a maintainer decision recorded in each `mods/<mod>/STATUS.md`.
 
 ## 3. Verification ceiling
 
-- **No agent-run client test exists anywhere.** Client behaviour is at best `USER_ATTESTED`. Do not claim `VERIFIED`/`RUNTIME_VERIFIED` for client results. (`docs/core/VALIDATION_AND_TESTING.md` §2.)
+- **No agent-run client test exists anywhere.** Client behaviour is at best `USER_ATTESTED` (feature axis). Do not claim a stronger feature label for client results, and remember that `SOURCE_CONFIRMED` (API axis) is not a feature-verification label. (`docs/core/VALIDATION_AND_TESTING.md` §2.)
 - Several mods have **no dedicated-server smoke**: Baubles, Friendly Chests, Extra Utilities, DartCraft, OpenBlocks, IC2 Classic 1.7.10 line. Their side safety is effectively `UNVERIFIED`.
 - `staging/06` lists 76 open-question bullets across the corpus.
 
